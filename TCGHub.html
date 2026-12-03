@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCG Hub — Top 5 Trading Card Games</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --card: #1a1d27;
+    --accent: #6c5ce7;
+    --text: #e8e8ef;
+    --muted: #9aa0b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: rgba(15,17,23,0.95);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #2a2e3d;
+  }
+  nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo { font-weight: 800; font-size: 1.4rem; letter-spacing: -0.5px; }
+  .logo span { color: var(--accent); }
+  nav ul { display: flex; gap: 1.8rem; list-style: none; }
+  nav a { color: var(--text); text-decoration: none; font-weight: 500; }
+  nav a:hover { color: var(--accent); }
+
+  /* Mobile menu */
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 1.8rem;
+    cursor: pointer;
+  }
+  @media (max-width: 680px) {
+    .menu-toggle { display: block; }
+    nav ul {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: #161922;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #2a2e3d;
+      gap: 1rem;
+    }
+    nav ul.active { display: flex; }
+  }
+
+  .hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 5rem 1.5rem 3rem;
+    text-align: center;
+  }
+  .hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.1; margin-bottom: 1rem; }
+  .hero p { font-size: 1.15rem; color: var(--muted); max-width: 680px; margin: 0 auto 2rem; }
+
+  .games {
+    max-width: 1200px;
+    margin: 0 auto 4rem;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .game-card {
+    background: var(--card);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #2a2e3d;
+    transition: transform 0.25s ease, border-color 0.25s;
+  }
+  .game-card:hover { transform: translateY(-6px); border-color: var(--accent); }
+  .game-header {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: #111;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  }
+  .game-header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.5), transparent 60%);
+  }
+  .game-header span { position: relative; z-index: 1; color: white; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+
+   .magic {
+    background-image: linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0.1)), url('magic.jpg');
+  }
+  .pokemon {
+    background-image: linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0.1)), url('pokemon.jpg');
+  }
+  .onepiece {
+    background-image: linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0.1)), url('OP.jpg');
+  }
+  .yugioh {
+    background-image: linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0.1)), url('yugioh.jpg');
+  }
+  .lorcana {
+    background-image: linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0.1)), url('lorcana.jpg');
+  }
+
+  .game-body { padding: 1.4rem; }
+  .game-body h3 { margin-bottom: 0.5rem; font-size: 1.25rem; }
+  .game-body p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.2rem; }
+  .links { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .btn {
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: #2a2e3d;
+    color: var(--text);
+  }
+  .btn:hover { background: var(--accent); }
+
+  .details {
+    max-width: 900px;
+    margin: 0 auto 5rem;
+    padding: 0 1.5rem;
+  }
+  .details h2 { font-size: 2rem; margin-bottom: 1.5rem; text-align: center; }
+  .detail-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.2rem;
+    border: 1px solid #2a2e3d;
+  }
+  .detail-card h3 { margin-bottom: 0.6rem; }
+  .detail-card a { color: #a29bfe; }
+
+  footer {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--muted);
+    border-top: 1px solid #2a2e3d;
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">TCG <span>Hub</span></div>
+    <button class="menu-toggle" aria-label="Menu">☰</button>
+    <ul id="nav-menu">
+      <li><a href="#games">Top 5</a></li>
+      <li><a href="#rules">Rules & Play</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Top 5 Trading Card Games</h1>
+  <p>Official rules, beginner resources, and how to find local play for Magic, Pokémon, One Piece, Yu-Gi-Oh!, and Disney Lorcana.</p>
+</section>
+
+<section class="games" id="games">
+  <article class="game-card">
+    <div class="game-header magic"><span>Magic</span></div>
+    <div class="game-body">
+      <h3>Magic: The Gathering</h3>
+      <p>The original TCG. Deep strategy, rich lore, and the largest competitive scene.</p>
+      <div class="links">
+        <a class="btn" href="https://magic.wizards.com/en/rules" target="_blank">Official Rules</a>
+        <a class="btn" href="https://locator.wizards.com/" target="_blank">Find Events</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="game-card">
+    <div class="game-header pokemon"><span>Pokémon</span></div>
+    <div class="game-body">
+      <h3>Pokémon TCG</h3>
+      <p>Fast, colorful, and perfect for collectors and competitive players of all ages.</p>
+      <div class="links">
+        <a class="btn" href="https://play.pokemon.com/en-us/resources/documents/" target="_blank">Official Rules</a>
+        <a class="btn" href="https://events.pokemon.com/" target="_blank">Find Events</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="game-card">
+    <div class="game-header onepiece"><span>One Piece</span></div>
+    <div class="game-body">
+      <h3>One Piece Card Game</h3>
+      <p>Fast-paced anime TCG with strong community support and regular organized play.</p>
+      <div class="links">
+        <a class="btn" href="https://en.onepiece-cardgame.com/rules/" target="_blank">Official Rules</a>
+        <a class="btn" href="https://www.bandai-tcg-plus.com/" target="_blank">Find Events</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="game-card">
+    <div class="game-header yugioh"><span>Yu-Gi-Oh!</span></div>
+    <div class="game-body">
+      <h3>Yu-Gi-Oh!</h3>
+      <p>High-speed combos and deep deck-building. Still one of the biggest competitive TCGs.</p>
+      <div class="links">
+        <a class="btn" href="https://www.yugioh-card.com/en/rulebook/" target="_blank">Official Rules</a>
+        <a class="btn" href="https://www.yugioh-card.com/en/events/" target="_blank">Find Events</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="game-card">
+    <div class="game-header lorcana"><span>Lorcana</span></div>
+    <div class="game-body">
+      <h3>Disney Lorcana</h3>
+      <p>Beautiful Disney-themed TCG. Easy to learn, great for casual and competitive play.</p>
+      <div class="links">
+        <a class="btn" href="https://www.disneylorcana.com/en-US/how-to-play/" target="_blank">How to Play</a>
+        <a class="btn" href="https://www.disneylorcana.com/en-US/locator" target="_blank">Find Stores</a>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="details" id="rules">
+  <h2>Quick Reference</h2>
+
+  <div class="detail-card">
+    <h3>Magic: The Gathering</h3>
+    <p><strong>Rules:</strong> <a href="https://magic.wizards.com/en/rules" target="_blank">Comprehensive Rules + Basic Rules</a><br>
+    <strong>Local Play:</strong> Use the Wizards Event Locator or the Magic Companion app.</p>
+  </div>
+
+  <div class="detail-card">
+    <h3>Pokémon TCG</h3>
+    <p><strong>Rules:</strong> <a href="https://play.pokemon.com/en-us/resources/documents/" target="_blank">Official Tournament Handbook & Documents</a><br>
+    <strong>Local Play:</strong> Pokémon Event Locator or the Play! Pokémon app.</p>
+  </div>
+
+  <div class="detail-card">
+    <h3>One Piece Card Game</h3>
+    <p><strong>Rules:</strong> <a href="https://en.onepiece-cardgame.com/rules/" target="_blank">Official Rule Manual</a><br>
+    <strong>Local Play:</strong> Bandai TCG+ app and website.</p>
+  </div>
+
+  <div class="detail-card">
+    <h3>Yu-Gi-Oh!</h3>
+    <p><strong>Rules:</strong> <a href="https://www.yugioh-card.com/en/rulebook/" target="_blank">Official Rulebook</a><br>
+    <strong>Local Play:</strong> Official Tournament Store locator on the Yu-Gi-Oh! website.</p>
+  </div>
+
+  <div class="detail-card">
+    <h3>Disney Lorcana</h3>
+    <p><strong>Rules:</strong> <a href="https://www.disneylorcana.com/en-US/how-to-play/" target="_blank">How to Play + Quickstart Rules</a><br>
+    <strong>Local Play:</strong> <a href="https://www.disneylorcana.com/en-US/locator" target="_blank">Official Store Locator</a> (most events also use Melee.gg).</p>
+  </div>
+</section>
+
+<footer>
+  <p>TCG Hub — Built for class. All rules and event info link directly to official publisher sources.</p>
+</footer>
+
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const menu = document.getElementById('nav-menu');
+  toggle.addEventListener('click', () => {
+    menu.classList.toggle('active');
+  });
+  // Close menu when a link is clicked
+  document.querySelectorAll('#nav-menu a').forEach(link => {
+    link.addEventListener('click', () => menu.classList.remove('active'));
+  });
+</script>
+
+</body>
+</html>
